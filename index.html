@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPM Sell Sheet - Save Energy Systems</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary-red: #ee302d;
+        --primary-teal: #129f9b;
+        --primary-navy: #083453;
+        --text-gray: #6d6e71;
+        --text-dark: #4b4b4d;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        color: var(--text-gray);
+        background-color: #f5f5f5;
+        width: 100%;
+        max-width: none;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .page {
+        width: 8.5in;
+        min-height: 11in;
+        background-color: white;
+        position: relative;
+        padding: 0.75in 0.5in 0.5in 0.5in;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Header Styles */
+      header {
+        margin-bottom: 20px;
+        padding-top: 10px;
+      }
+
+      .logo-container {
+        margin-bottom: 8px;
+      }
+
+      .logo-text {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        color: var(--text-dark);
+        line-height: 1;
+        letter-spacing: -0.5px;
+      }
+
+      .logo-systems {
+        font-size: 16px;
+        margin-left: 2px;
+      }
+
+      .tagline {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 700;
+        font-style: italic;
+        color: var(--primary-navy);
+        font-size: 18px;
+        margin-top: 4px;
+      }
+
+      /* Hero Section */
+      .hero {
+        margin-bottom: 20px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 15px;
+      }
+
+      h1 {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 700;
+        font-size: 34px;
+        line-height: 1.1;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+      }
+
+      .text-navy {
+        color: var(--primary-navy);
+      }
+      .text-teal {
+        color: var(--primary-teal);
+      }
+      .text-red {
+        color: var(--primary-red);
+      }
+
+      .trust-bar {
+        font-size: 11pt;
+        color: var(--text-gray);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        align-items: center;
+        margin-top: 5px;
+      }
+
+      .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .bullet {
+        color: var(--primary-teal);
+        font-size: 14px;
+      }
+
+      /* General Section Styles */
+      .section-card {
+        border: 1px solid var(--primary-teal);
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 15px;
+        position: relative;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #f0f0f0;
+        padding-bottom: 8px;
+      }
+
+      .section-icon {
+        color: var(--primary-teal);
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      h2 {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 700;
+        color: var(--primary-navy);
+        font-size: 20px;
+        text-transform: uppercase;
+        margin: 0;
+      }
+
+      /* Section 1: What is SmartPM */
+      .smartpm-content {
+        display: flex;
+        gap: 20px;
+      }
+
+      .left-col {
+        flex: 0.4;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      .right-col {
+        flex: 0.6;
+      }
+
+      .right-header {
+        font-weight: 600;
+        font-size: 13px;
+        margin-bottom: 6px;
+        color: var(--primary-navy);
+      }
+
+      .feature-list {
+        list-style: none;
+      }
+
+      .feature-list li {
+        font-size: 12px;
+        margin-bottom: 4px;
+        position: relative;
+        padding-left: 15px;
+        line-height: 1.3;
+      }
+
+      .feature-list li::before {
+        content: '•';
+        color: var(--primary-teal);
+        position: absolute;
+        left: 0;
+        font-weight: bold;
+      }
+
+      /* Section 2: Financial Case */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+      }
+
+      th {
+        text-align: left;
+        padding: 6px 8px;
+        border-bottom: 2px solid var(--primary-teal);
+        color: var(--text-gray);
+        font-weight: 600;
+        font-size: 10px;
+        text-transform: uppercase;
+      }
+
+      th.highlight {
+        color: var(--primary-teal);
+        font-weight: 700;
+        background-color: rgba(18, 159, 155, 0.05);
+      }
+
+      td {
+        padding: 6px 8px;
+        border-bottom: 1px solid #eee;
+        color: var(--text-gray);
+      }
+
+      td.highlight {
+        color: var(--primary-teal);
+        font-weight: 600;
+        background-color: rgba(18, 159, 155, 0.05);
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* Section 3: What's Included */
+      .included-grid {
+        display: flex;
+        gap: 20px;
+      }
+
+      .included-col {
+        flex: 1;
+      }
+
+      .included-header {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--primary-navy);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--primary-teal);
+        display: inline-block;
+        padding-bottom: 2px;
+      }
+
+      /* Section 4: Terms */
+      .terms-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .term-item {
+        font-size: 12px;
+        line-height: 1.3;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .term-item::before {
+        content: '•';
+        color: var(--primary-teal);
+        position: absolute;
+        left: 0;
+        font-weight: bold;
+      }
+
+      .term-highlight {
+        color: var(--primary-teal);
+        font-weight: 600;
+      }
+
+      /* Page 2 Styles */
+      .how-it-works-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+      }
+
+      .step-card {
+        background: #f9f9f9;
+        padding: 10px;
+        border-radius: 8px;
+        text-align: center;
+        border-top: 3px solid var(--primary-teal);
+      }
+
+      .step-num {
+        background-color: var(--primary-teal);
+        color: white;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin: 0 auto 8px;
+        font-size: 12px;
+      }
+
+      .step-title {
+        font-weight: 700;
+        color: var(--primary-navy);
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+
+      .step-desc {
+        font-size: 11px;
+        line-height: 1.3;
+      }
+
+      /* Next Step Box */
+      .next-step-box {
+        background-color: var(--primary-navy);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .next-step-box::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100px;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(18, 159, 155, 0.3));
+      }
+
+      .next-label {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        color: var(--primary-teal);
+        margin-bottom: 5px;
+        letter-spacing: 1px;
+      }
+
+      .next-text {
+        font-size: 14px;
+        margin-bottom: 0;
+        max-width: 300px;
+      }
+
+      .contact-person {
+        text-align: right;
+        z-index: 1;
+      }
+
+      .contact-name {
+        font-weight: 700;
+        font-size: 16px;
+        display: block;
+      }
+
+      .contact-title {
+        font-size: 12px;
+        opacity: 0.8;
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .contact-phone {
+        color: var(--primary-teal);
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      /* Footer */
+      footer {
+        margin-top: auto;
+        padding-top: 10px;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer-tagline {
+        color: var(--primary-teal);
+        font-weight: 600;
+        font-size: 12px;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .footer-contact {
+        font-size: 11px;
+        color: var(--text-gray);
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      /* Wave Decoration */
+      .wave-footer {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        z-index: 1;
+        overflow: hidden;
+      }
+
+      .wave-svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Icons */
+      .icon-svg {
+        width: 20px;
+        height: 20px;
+        fill: var(--primary-teal);
+      }
+
+      /* Banner Image Placeholder */
+      .banner-placeholder {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, #e8f5f5 0%, #d4eded 100%);
+        border: 3px dashed var(--primary-teal);
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        position: relative;
+        overflow: hidden;
+        gap: 15px;
+      }
+
+      .banner-placeholder::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 120px;
+        height: 120px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23129f9b' viewBox='0 0 24 24'%3E%3Cpath d='M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z'/%3E%3C/svg%3E");
+        background-size: contain;
+        opacity: 0.2;
+      }
+
+      .banner-text {
+        position: relative;
+        z-index: 1;
+        color: var(--primary-teal);
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 700;
+        font-size: 22px;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      
+      .banner-subtext {
+        position: relative;
+        z-index: 1;
+        color: var(--text-gray);
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        text-align: center;
+      }
+
+      /* Helper classes */
+      .flex-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .mt-4 {
+        margin-top: 15px;
+      }
+      .mt-8 {
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+  <body style="">
+    <!-- PAGE 1 -->
+    <div class="page">
+      <header>
+        <div class="logo-container">
+          <div class="logo-text">save energy<span class="logo-systems">SYSTEMS</span></div>
+          <div class="tagline">be smart, take control</div>
+        </div>
+
+        <div class="hero">
+          <h1>
+            <span class="text-navy">Already Spending It.</span> <span class="text-teal">Make It Smarter.</span>
+            <span class="text-navy">Your Call.</span>
+          </h1>
+          <div class="trust-bar">
+            <div class="trust-item"><span class="bullet">•</span> Trusted by 600+ locations nationwide</div>
+            <div class="trust-item"><span class="bullet">•</span> Proven 30% energy reduction</div>
+            <div class="trust-item"><span class="bullet">•</span> 2.5M+ in verified client savings</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Banner Image Placeholder -->
+      <div class="banner-placeholder">
+        <div class="banner-text">📷 Banner Image Placeholder</div>
+        <div class="banner-subtext">300px height × Full width<br>Replace this with your facility or dashboard image</div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"></path>
+            </svg>
+          </div>
+          <h2>What is SmartPM?</h2>
+        </div>
+        <div class="smartpm-content">
+          <div class="left-col">
+            <p>
+              SmartPM is an AI-driven predictive maintenance and energy management layer that works alongside your
+              existing PM program — not instead of it.
+            </p>
+          </div>
+          <div class="right-col">
+            <div class="right-header">Keep your current vendor. We add:</div>
+            <ul class="feature-list">
+              <li>Predictive insight—catch failures before they happen</li>
+              <li>24/7 monitoring — real-time visibility into equipment health</li>
+              <li>Energy optimization — 20–30% HVAC savings from Day 1</li>
+              <li>Asset intelligence — lifecycle tracking, service history, capital planning</li>
+              <li>Reduced downtime — fewer emergency calls, less reactive spend</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <path d="M11.8,10.9c-2.27-0.59-3-1.2-3-2.15c0-1.09,1.01-1.85,2.7-1.85c1.78,0,2.44,0.85,2.5,2.1h2.21c-0.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94,0.42-3.5,1.68-3.5,3.61c0,2.31,1.91,3.46,4.7,4.13c2.5,0.6,3,1.48,3,2.41c0,0.69-0.49,1.79-2.7,1.79c-2.06,0-2.87-0.92-2.98-2.1h-2.2c0.12,2.19,1.76,3.42,3.68,3.83V21h3v-2.15c1.95-0.37,3.5-1.5,3.5-3.55C16.5,12.46,14.07,11.49,11.8,10.9z"></path>
+            </svg>
+          </div>
+          <h2>The Financial Case</h2>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>LINE ITEM</th>
+              <th>WITHOUT SMARTPM</th>
+              <th class="highlight">WITH SMARTPM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Upfront cost</td>
+              <td>N/A</td>
+              <td class="highlight">$0</td>
+            </tr>
+            <tr>
+              <td>Budget source</td>
+              <td>PM line item</td>
+              <td class="highlight">Same PM line item</td>
+            </tr>
+            <tr>
+              <td>PM Vendor</td>
+              <td>Stays the same</td>
+              <td class="highlight">Stays the same</td>
+            </tr>
+            <tr>
+              <td>Visibility</td>
+              <td>Reactive</td>
+              <td class="highlight">Predictive + 24/7</td>
+            </tr>
+            <tr>
+              <td>Energy savings</td>
+              <td>None</td>
+              <td class="highlight">20–30% from Day 1</td>
+            </tr>
+            <tr>
+              <td>Emergency repairs</td>
+              <td>Frequent</td>
+              <td class="highlight">Reduced up to 40%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <path d="M12,2C6.48,2,2,6.48,2,12s4.48,10,10,10s10-4.48,10-10S17.52,2,12,2z M10,17l-5-5l1.41-1.41L10,14.17l7.59-7.59L19,8L10,17z"></path>
+            </svg>
+          </div>
+          <h2>What's Included</h2>
+        </div>
+        <div class="included-grid">
+          <div class="included-col">
+            <div class="included-header">PER RTU:</div>
+            <ul class="feature-list">
+              <li>Thermostat</li>
+              <li>Zone Sensor with Humidity</li>
+              <li>Supply Sensor</li>
+            </ul>
+          </div>
+          <div class="included-col">
+            <div class="included-header">PLUS:</div>
+            <ul class="feature-list">
+              <li>vFM™ — 24/7 Virtual Facility Management</li>
+              <li>Asset Management — full equipment visibility</li>
+              <li>Software Platform — Desktop &amp; Mobile apps</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <path d="M14,2H6C4.9,2,4,2.9,4,4v16c0,1.1,0.9,2,2,2h12c1.1,0,2-0.9,2-2V8L14,2z M16,18H8v-2h8V18z M16,14H8v-2h8V14z M13,9V3.5L18.5,9H13z"></path>
+            </svg>
+          </div>
+          <h2>The Terms</h2>
+        </div>
+        <div class="terms-list">
+          <div class="term-item"><span class="term-highlight">$0 upfront</span> — No capital expense</div>
+          <div class="term-item"><span class="term-highlight">Uses existing PM budget</span> — Not a new line item</div>
+          <div class="term-item"><span class="term-highlight">Quarterly invoicing</span> — True OPEX model</div>
+          <div class="term-item">
+            <span class="term-highlight">36-month partnership</span> — with 12-month exit if value isn't delivered
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="footer-tagline">AI-Driven Energy and Facility Management Systems</div>
+        <div class="footer-contact">
+          <span>saveenergysystems.com</span>
+          <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c0b3a1aca5b380b3a1b6a5a5aea5b2a7b9b3b9b3b4a5adb3eea3afad">[email&#160;protected]</a></span>
+          <span>(617) 564-4800</span>
+        </div>
+        <div class="wave-footer">
+          <svg class="wave-svg" viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path fill="none" stroke="#EE302D" stroke-width="2" d="M0,50 C240,100 480,0 720,50 C960,100 1200,0 1440,50"></path>
+            <path fill="none" stroke="#EE302D" stroke-width="2" d="M0,60 C240,110 480,10 720,60 C960,110 1200,10 1440,60" opacity="0.7"></path>
+            <path fill="none" stroke="#EE302D" stroke-width="2" d="M0,70 C240,120 480,20 720,70 C960,120 1200,20 1440,70" opacity="0.5"></path>
+          </svg>
+        </div>
+      </footer>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page">
+      <header>
+        <div class="logo-container">
+          <div class="logo-text">save energy<span class="logo-systems">SYSTEMS</span></div>
+          <div class="tagline">be smart, take control</div>
+        </div>
+      </header>
+
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"></path>
+            </svg>
+          </div>
+          <h2>How It Works</h2>
+        </div>
+        <div class="how-it-works-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div class="step-title">We install</div>
+            <div class="step-desc">Sensors on each RTU, no cost to you</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div class="step-title">You keep vendor</div>
+            <div class="step-desc">We add intelligence, not replace service</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div class="step-title">We monitor</div>
+            <div class="step-desc">24/7 oversight through vFM™</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <div class="step-title">You see savings</div>
+            <div class="step-desc">20–30% energy reduction from Day 1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card mt-4">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <path d="M5,9.2h3V19H5V9.2z M10.6,5h2.8v14h-2.8V5z M16.2,13H19v6h-2.8V13z M19,19H5v2h14V19z"></path>
+            </svg>
+          </div>
+          <h2>Results from Facilities Like Yours</h2>
+        </div>
+        <table>
+          <tbody>
+            <tr>
+              <td width="40%">Energy savings</td>
+              <td class="highlight">20–30% starting Day 1</td>
+            </tr>
+            <tr>
+              <td>Emergency repair calls</td>
+              <td class="highlight">Reduced up to 40%</td>
+            </tr>
+            <tr>
+              <td>PM Vendor</td>
+              <td class="highlight">Stays the same</td>
+            </tr>
+            <tr>
+              <td>Installation</td>
+              <td class="highlight">Same-day install, wireless solution, minimal disruption</td>
+            </tr>
+            <tr>
+              <td>Proven deployment</td>
+              <td class="highlight">1,000+ sites nationwide</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="next-step-box">
+        <div>
+          <div class="next-label">NEXT STEP</div>
+          <p class="next-text">To schedule a platform demo or request a proposal, contact us</p>
+        </div>
+        <div class="contact-person">
+          <span class="contact-name">Paul Harris</span>
+          <span class="contact-title">Vice President of Sales</span>
+          <span class="contact-phone">(617) 894-9026</span>
+        </div>
+      </div>
+
+      <footer>
+        <div class="footer-tagline">AI-Driven Energy and Facility Management Systems</div>
+        <div class="footer-contact">
+          <span>saveenergysystems.com</span>
+          <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3447555851477447554251515a5146534d474d47405159471a575b59">[email&#160;protected]</a></span>
+          <span>(617) 564-4800</span>
+        </div>
+        <div class="wave-footer">
+          <svg class="wave-svg" viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path fill="none" stroke="#EE302D" stroke-width="2" d="M0,50 C240,100 480,0 720,50 C960,100 1200,0 1440,50"></path>
+            <path fill="none" stroke="#EE302D" stroke-width="2" d="M0,60 C240,110 480,10 720,60 C960,110 1200,10 1440,60" opacity="0.7"></path>
+            <path fill="none" stroke="#EE302D" stroke-width="2" d="M0,70 C240,120 480,20 720,70 C960,120 1200,20 1440,70" opacity="0.5"></path>
+          </svg>
+        </div>
+      </footer>
+    </div>
+  
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body></html>
